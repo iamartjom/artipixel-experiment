@@ -7,9 +7,14 @@ export default defineType({
   fields: [
     defineField({
       name: 'title',
-      title: 'Title',
+      title: 'Title (RU)',
       type: 'string',
       validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'titleDe',
+      title: 'Title (DE)',
+      type: 'string',
     }),
     defineField({
       name: 'slug',
@@ -23,7 +28,7 @@ export default defineType({
     }),
     defineField({
       name: 'category',
-      title: 'Category',
+      title: 'Category (RU)',
       type: 'string',
       options: {
         list: [
@@ -35,19 +40,43 @@ export default defineType({
           "Прочее"
         ],
       },
-      validation: (Rule) => Rule.required(),
     }),
     defineField({
-      name: 'type',
-      title: 'Type',
+      name: 'categoryDe',
+      title: 'Category (DE)',
       type: 'string',
       options: {
         list: [
-          { title: 'Concept', value: 'Концепт' },
-          { title: 'Project', value: 'Проект' },
+          "Gesundheit & Medizin",
+          "Handwerk & Bau",
+          "Immobilien",
+          "Schönheit & Ästhetik",
+          "Events",
+          "Sonstiges"
         ],
       },
-      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'type',
+      title: 'Type (RU)',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'Концепт', value: 'Концепт' },
+          { title: 'Проект', value: 'Проект' },
+        ],
+      },
+    }),
+    defineField({
+      name: 'typeDe',
+      title: 'Type (DE)',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'Konzept', value: 'Konzept' },
+          { title: 'Projekt', value: 'Projekt' },
+        ],
+      },
     }),
     defineField({
       name: 'coverImage',
@@ -65,7 +94,12 @@ export default defineType({
     }),
     defineField({
       name: 'description',
-      title: 'Description',
+      title: 'Description (RU)',
+      type: 'text',
+    }),
+    defineField({
+      name: 'descriptionDe',
+      title: 'Description (DE)',
       type: 'text',
     }),
     defineField({

@@ -3,6 +3,7 @@
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { MonitorSmartphone, Zap, ShoppingCart, Layout, Code, Search } from "lucide-react";
 import Button from "@/components/ui/Button";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 
 const getIcon = (idx: number) => {
   const icons = [MonitorSmartphone, Zap, ShoppingCart, Layout, Code, Search];
@@ -10,6 +11,7 @@ const getIcon = (idx: number) => {
 };
 
 export default function ServiceCard({ service, idx }: { service: any; idx: number }) {
+  const { t, language } = useLanguage();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
@@ -37,6 +39,10 @@ export default function ServiceCard({ service, idx }: { service: any; idx: numbe
   };
 
   const Icon = getIcon(idx);
+  
+  const title = language === 'RU' ? service.title : (service.titleDe || service.title);
+  const description = language === 'RU' ? service.description : (service.descriptionDe || service.description);
+  const includes = language === 'RU' ? service.includes : (service.includesDe || service.includes);
 
   return (
     <motion.div
@@ -65,22 +71,22 @@ export default function ServiceCard({ service, idx }: { service: any; idx: numbe
         style={{ transform: "translateZ(50px)" }}
         className="text-2xl md:text-3xl font-bold mb-6 text-white tracking-tight relative z-10"
       >
-        {service.title}
+        {title}
       </h3>
       
       <p 
         style={{ transform: "translateZ(30px)" }}
         className="text-white/60 text-lg leading-relaxed mb-8 flex-grow relative z-10"
       >
-        {service.description}
+        {description}
       </p>
 
-      {service.includes && service.includes.length > 0 && (
+      {includes && includes.length > 0 && (
         <div 
           style={{ transform: "translateZ(40px)" }}
           className="space-y-4 mb-12 relative z-10"
         >
-          {service.includes.map((feature: string, i: number) => (
+          {includes.map((feature: string, i: number) => (
             <div key={i} className="flex items-center text-sm font-medium text-white/80">
               <div className="w-1.5 h-1.5 rounded-full bg-[#21d4ed] mr-4 shadow-[0_0_10px_rgba(33,212,237,0.8)] shrink-0"></div>
               {feature}
@@ -97,7 +103,7 @@ export default function ServiceCard({ service, idx }: { service: any; idx: numbe
           href="/kontakt"
           className="w-full bg-white text-black hover:bg-[#21d4ed] hover:text-white py-4 rounded-full"
         >
-          Обсудить проект
+          {t("Обсудить проект", "Projekt anfragen")}
         </Button>
       </div>
     </motion.div>

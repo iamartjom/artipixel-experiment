@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import Logo from "@/components/ui/Logo";
 import Button from "@/components/ui/Button";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 
 const navLinks = [
   { name: "Leistungen", nameRu: "Услуги", href: "/uslugi" },
@@ -19,6 +20,7 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  const { language, setLanguage, t } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -45,19 +47,36 @@ export default function Navbar() {
               className={`text-[11px] font-bold uppercase tracking-widest transition-colors hover:text-accent ${pathname === link.href ? "text-accent" : "text-white"
                 }`}
             >
-              {link.nameRu}
+              {t(link.nameRu, link.name)}
             </Link>
           ))}
         </div>
 
-        <div className="hidden md:block">
+        <div className="hidden md:flex items-center gap-6">
+          <div className="flex bg-white/5 rounded-full p-1 border border-white/10">
+            <button
+              onClick={() => setLanguage('RU')}
+              className={`px-3 py-1 rounded-full text-[10px] font-black transition-all ${language === 'RU' ? 'bg-accent text-black' : 'text-white/60 hover:text-white'
+                }`}
+            >
+              RU
+            </button>
+            <button
+              onClick={() => setLanguage('DE')}
+              className={`px-3 py-1 rounded-full text-[10px] font-black transition-all ${language === 'DE' ? 'bg-accent text-black' : 'text-white/60 hover:text-white'
+                }`}
+            >
+              DE
+            </button>
+          </div>
+          
           <Button
             href="/kontakt"
             variant="primary"
             size="sm"
             className="text-[10px]"
           >
-            Обсудить проект
+            {t("Обсудить проект", "Projekt anfragen")}
           </Button>
         </div>
 
@@ -83,6 +102,24 @@ export default function Navbar() {
             >
               <X size={32} />
             </button>
+            
+            <div className="flex bg-white/5 rounded-full p-1 border border-white/10 mb-8 scale-150">
+              <button
+                onClick={() => setLanguage('RU')}
+                className={`px-4 py-1 rounded-full text-[10px] font-black transition-all ${language === 'RU' ? 'bg-accent text-black' : 'text-white/60 hover:text-white'
+                  }`}
+              >
+                RU
+              </button>
+              <button
+                onClick={() => setLanguage('DE')}
+                className={`px-4 py-1 rounded-full text-[10px] font-black transition-all ${language === 'DE' ? 'bg-accent text-black' : 'text-white/60 hover:text-white'
+                  }`}
+              >
+                DE
+              </button>
+            </div>
+
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -91,7 +128,7 @@ export default function Navbar() {
                   }`}
                 onClick={() => setIsMobileMenuOpen(false)}
               >
-                {link.nameRu}
+                {t(link.nameRu, link.name)}
               </Link>
             ))}
             <Link
@@ -99,7 +136,7 @@ export default function Navbar() {
               className="mt-4 bg-accent text-black px-10 py-4 rounded-full text-lg font-black uppercase tracking-widest"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              Обсудить проект
+              {t("Обсудить проект", "Projekt anfragen")}
             </Link>
           </motion.div>
         )}

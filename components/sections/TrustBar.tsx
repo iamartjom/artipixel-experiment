@@ -2,8 +2,10 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 
 export default function TrustBar() {
+  const { t } = useLanguage();
   const logos = [
     "/2zZgiox6iCyISTJvfYxQ7A5oU.avif",
     "/7oBHcVIupayUJJZRgKVJ2HzPE.avif",
@@ -16,7 +18,7 @@ export default function TrustBar() {
     <section className="py-20 relative overflow-hidden">
       <div className="max-w-7xl mx-auto flex flex-col items-center">
         <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40 mb-12 text-center font-body">
-          Доверие клиентов
+          {t("Доверие клиентов", "Kundenvertrauen")}
         </p>
         
         <div className="w-full relative overflow-hidden flex [mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-128px),transparent_100%)]">

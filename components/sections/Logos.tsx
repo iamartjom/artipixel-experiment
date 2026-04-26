@@ -13,12 +13,15 @@ const techs = [
   "React",
 ];
 
+import { useLanguage } from "@/components/providers/LanguageProvider";
+
 export default function Logos() {
+  const { t } = useLanguage();
   return (
     <section className="py-20 border-y border-border overflow-hidden bg-surface/50">
       <div className="max-w-7xl mx-auto px-6 mb-12">
         <p className="text-center text-text-muted text-sm font-medium uppercase tracking-widest">
-          Технологии, которые я использую
+          {t("Технологии, которые я использую", "Technologien, die ich verwende")}
         </p>
       </div>
 

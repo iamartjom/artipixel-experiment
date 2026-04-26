@@ -5,23 +5,32 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import { Rocket, ShieldCheck, Cpu, LineChart, Zap, Award } from "lucide-react";
 import { client } from "@/lib/sanity";
 import { getUSPsQuery } from "@/lib/queries";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 
 const defaultBenefits = [
   {
     title: "Фокус на конверсии",
-    description: "Сайт — это не просто визитка, это ваш лучший менеджер по продажам. Каждый элемент дизайна направлен на то, чтобы превращать посетителей в клиентов."
+    titleDe: "Fokus auf Konversion",
+    description: "Сайт — это не просто визитка, это ваш лучший менеджер по продажам. Каждый элемент дизайна направлен на то, чтобы превращать посетителей в клиентов.",
+    descriptionDe: "Eine Website ist nicht nur eine Visitenkarte, sie ist Ihr bester Verkaufsmanager. Jedes Designelement zielt darauf ab, Besucher in Kunden zu verwandeln."
   },
   {
     title: "Высокая скорость",
-    description: "Медленные сайты теряют 50% пользователей. Я использую Next.js и современные технологии, чтобы ваш сайт загружался за доли секунды."
+    titleDe: "Hohe Geschwindigkeit",
+    description: "Медленные сайты теряют 50% пользователей. Я использую Next.js и современные технологии, чтобы ваш сайт загружался за доли секунды.",
+    descriptionDe: "Langsame Websites verlieren 50% der Nutzer. Ich verwende Next.js und moderne Technologien, damit Ihre Website in Sekundenbruchteilen lädt."
   },
   {
     title: "Удобное управление",
-    description: "Встроенная CMS-система (Sanity) позволяет вам самостоятельно менять тексты и фото за пару кликов, без помощи программиста."
+    titleDe: "Einfache Verwaltung",
+    description: "Встроенная CMS-система (Sanity) позволяет вам самостоятельно менять тексты и фото за пару кликов, без помощи программиста.",
+    descriptionDe: "Das integrierte CMS (Sanity) ermöglicht es Ihnen, Texte und Fotos mit wenigen Klicks selbst zu ändern, ohne die Hilfe eines Programmierers."
   },
   {
     title: "Прозрачность и гарантии",
-    description: "Фиксированная цена, четкие дедлайны и поэтапная оплата. Никаких скрытых платежей или неприятных сюрпризов в конце проекта."
+    titleDe: "Transparenz und Garantien",
+    description: "Фиксированная цена, четкие дедлайны и поэтапная оплата. Никаких скрытых платежей или неприятных сюрпризов в конце проекта.",
+    descriptionDe: "Festpreis, klare Deadlines und schrittweise Bezahlung. Keine versteckten Gebühren oder unangenehmen Überraschungen am Ende des Projekts."
   }
 ];
 
@@ -33,6 +42,7 @@ const getIcon = (idx: number) => {
 export default function USP() {
   const [benefits, setBenefits] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const { t, language } = useLanguage();
 
   useEffect(() => {
     async function fetchUsps() {
@@ -58,9 +68,9 @@ export default function USP() {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-3xl h-full bg-[#21d4ed]/5 blur-[120px] rounded-full pointer-events-none" />
       
       <SectionHeading
-        overline="Почему выбирают меня"
-        title="Дизайн, который окупает инвестиции"
-        subtitle="Я не использую шаблоны. Каждое решение основано на анализе вашего бизнеса и поведения пользователей."
+        overline={t("Почему выбирают меня", "Warum ich")}
+        title={t("Дизайн, который окупает инвестиции", "Design, das sich auszahlt")}
+        subtitle={t("Я не использую шаблоны. Каждое решение основано на анализе вашего бизнеса и поведения пользователей.", "Ich verwende keine Vorlagen. Jede Entscheidung basiert auf der Analyse Ihres Unternehmens und des Nutzerverhaltens.")}
         centered
         className="text-center md:mx-auto max-w-3xl"
       />
@@ -73,6 +83,9 @@ export default function USP() {
         ) : (
           benefits.map((benefit, idx) => {
             const Icon = getIcon(idx);
+            const title = language === 'RU' ? benefit.title : (benefit.titleDe || benefit.title);
+            const description = language === 'RU' ? benefit.description : (benefit.descriptionDe || benefit.description);
+
             return (
               <div 
                 key={benefit._id || idx} 
@@ -86,8 +99,8 @@ export default function USP() {
                   <div className="w-14 h-14 rounded-2xl bg-[#121a28] border border-white/10 flex items-center justify-center text-[#21d4ed] mb-8 shadow-lg">
                     <Icon size={24} />
                   </div>
-                  <h3 className="text-2xl font-bold mb-4 text-white">{benefit.title}</h3>
-                  <p className="text-white/60 leading-relaxed text-lg">{benefit.description}</p>
+                  <h3 className="text-2xl font-bold mb-4 text-white">{title}</h3>
+                  <p className="text-white/60 leading-relaxed text-lg">{description}</p>
                 </div>
               </div>
             );

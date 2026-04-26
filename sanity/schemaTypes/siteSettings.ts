@@ -7,12 +7,23 @@ export default defineType({
   fields: [
     defineField({
       name: 'aboutTitle',
-      title: 'About Title',
+      title: 'About Title (RU)',
+      type: 'string',
+    }),
+    defineField({
+      name: 'aboutTitleDe',
+      title: 'About Title (DE)',
       type: 'string',
     }),
     defineField({
       name: 'aboutBio',
-      title: 'About Bio',
+      title: 'About Bio (RU)',
+      type: 'array',
+      of: [{ type: 'block' }],
+    }),
+    defineField({
+      name: 'aboutBioDe',
+      title: 'About Bio (DE)',
       type: 'array',
       of: [{ type: 'block' }],
     }),
@@ -35,12 +46,22 @@ export default defineType({
     }),
     defineField({
       name: 'ctaTitle',
-      title: 'CTA Title',
+      title: 'CTA Title (RU)',
+      type: 'string',
+    }),
+    defineField({
+      name: 'ctaTitleDe',
+      title: 'CTA Title (DE)',
       type: 'string',
     }),
     defineField({
       name: 'ctaSubtitle',
-      title: 'CTA Subtitle',
+      title: 'CTA Subtitle (RU)',
+      type: 'text',
+    }),
+    defineField({
+      name: 'ctaSubtitleDe',
+      title: 'CTA Subtitle (DE)',
       type: 'text',
     }),
   ],

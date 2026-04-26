@@ -8,10 +8,12 @@ import Button from "@/components/ui/Button";
 import Logo from "@/components/ui/Logo";
 import { client, urlFor } from "@/lib/sanity";
 import { latestProjectsQuery, getHeroSectionQuery } from "@/lib/queries";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 
 export default function Hero() {
   const containerRef = useRef(null);
   const [projects, setProjects] = useState<any[]>([]);
+  const { t } = useLanguage();
   
   useEffect(() => {
     async function fetchData() {
@@ -97,8 +99,8 @@ export default function Hero() {
           variants={item}
           className="font-body text-[6vw] sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.15] tracking-tight mb-6 max-w-5xl text-white"
         >
-          <span className="whitespace-nowrap">Профессиональный веб-дизайн для</span><br />
-          малого и локального бизнеса
+          <span className="whitespace-nowrap">{t("Профессиональный веб-дизайн для", "Professionelles Webdesign für")}</span><br />
+          {t("малого и локального бизнеса", "kleine und lokale Unternehmen")}
         </motion.h1>
 
         {/* Subheadline */}
@@ -106,13 +108,13 @@ export default function Hero() {
           variants={item}
           className="text-white/60 text-sm md:text-base max-w-2xl mb-10 leading-relaxed opacity-80"
         >
-          Четкая структура, современный стиль и фокус на результат
+          {t("Четкая структура, современный стиль и фокус на результат", "Klare Struktur, moderner Stil und Fokus auf Ergebnisse")}
         </motion.p>
 
         {/* CTA Button */}
         <motion.div variants={item} className="mb-16 md:mb-24">
           <Button href="/portfolio" variant="ghost" className="px-10 py-3.5 text-[10px] border-white/20 hover:bg-white/5 transition-all">
-            Смотреть портфолио
+            {t("Смотреть портфолио", "Portfolio ansehen")}
           </Button>
         </motion.div>
 

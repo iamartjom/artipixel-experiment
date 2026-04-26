@@ -7,10 +7,12 @@ import Button from "@/components/ui/Button";
 import { client, urlFor } from "@/lib/sanity";
 import { getSiteSettingsQuery } from "@/lib/queries";
 import { PortableText } from "@portabletext/react";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 
 export default function AboutMe() {
   const [settings, setSettings] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const { t, language } = useLanguage();
 
   useEffect(() => {
     async function fetchSettings() {
@@ -26,7 +28,11 @@ export default function AboutMe() {
     fetchSettings();
   }, []);
 
-  const defaultImage = "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800";
+  const aboutTitle = language === 'RU' 
+    ? (settings?.aboutTitle || "Больше, чем просто дизайн. Фокус на бизнес.") 
+    : (settings?.aboutTitleDe || "Mehr als nur Design. Fokus auf Business.");
+    
+  const aboutBio = language === 'RU' ? settings?.aboutBio : settings?.aboutBioDe;
 
   return (
     <section className="py-32 px-6 max-w-7xl mx-auto relative z-10">
@@ -51,7 +57,7 @@ export default function AboutMe() {
             <div className="flex items-center gap-3">
               <span className="w-2.5 h-2.5 rounded-full bg-[#21d4ed] animate-pulse" />
               <p className="text-white font-bold tracking-wide text-sm">
-                Доступен для проектов
+                {t("Доступен для проектов", "Verfügbar für Projekte")}
               </p>
             </div>
           </div>
@@ -60,26 +66,35 @@ export default function AboutMe() {
         {/* Right: Bio */}
         <div className="flex flex-col">
           <SectionHeading
-            overline="Кто я"
-            title={settings?.aboutTitle || "Больше, чем просто дизайн. Фокус на бизнес."}
+            overline={t("Кто я", "Über mich")}
+            title={aboutTitle}
             className="mb-8"
           />
           
           <div className="space-y-6 text-white/60 text-xl leading-relaxed" style={{ textWrap: 'balance' }}>
-            {settings?.aboutBio ? (
+            {aboutBio ? (
               <div className="prose prose-invert prose-lg max-w-none">
-                <PortableText value={settings.aboutBio} />
+                <PortableText value={aboutBio} />
               </div>
             ) : (
               <>
                 <p>
-                  Я — независимый веб-дизайнер и разработчик. Моя миссия: избавить вас от головной боли при создании сайта и сделать так, чтобы он <strong className="text-white font-medium">приносил прибыль</strong>.
+                  {t(
+                    "Я — независимый веб-дизайнер и разработчик. Моя миссия: избавить вас от головной боли при создании сайта и сделать так, чтобы он приносил прибыль.",
+                    "Ich bin ein unabhängiger Webdesigner und Entwickler. Meine Mission: Ihnen das Kopfzerbrechen bei der Erstellung einer Website zu ersparen und sicherzustellen, dass sie Gewinn bringt."
+                  )}
                 </p>
                 <p>
-                  В отличие от больших агентств, где вы общаетесь с менеджером, который передает задачи дальше, здесь вы работаете напрямую со мной. Это означает 100% погружение в ваш проект, отсутствие испорченного телефона и высочайшее качество на каждом этапе.
+                  {t(
+                    "В отличие от больших агентств, где вы общаетесь с менеджером, который передает задачи дальше, здесь вы работаете напрямую со мной. Это означает 100% погружение в ваш проект, отсутствие испорченного телефона и высочайшее качество на каждом этапе.",
+                    "Im Gegensatz zu großen Agenturen, in denen Sie mit einem Manager kommunizieren, der Aufgaben weitergibt, arbeiten Sie hier direkt mit mir zusammen. Das bedeutet 100 % Eintauchen in Ihr Projekt, kein Stille-Post-Prinzip und höchste Qualität in jeder Phase."
+                  )}
                 </p>
                 <p>
-                  Я объединяю премиальный визуальный стиль с передовыми технологиями (React, Next.js), создавая цифровой опыт, который выделяет вас среди конкурентов и конвертирует посетителей в лояльных клиентов.
+                  {t(
+                    "Я объединяю премиальный визуальный стиль с передовыми технологиями (React, Next.js), создавая цифровой опыт, который выделяет вас среди конкурентов и конвертирует посетителей в лояльных клиентов.",
+                    "Ich kombiniere erstklassigen visuellen Stil mit modernsten Technologien (React, Next.js) und schaffe digitale Erlebnisse, die Sie von der Konkurrenz abheben und Besucher in treue Kunden verwandeln."
+                  )}
                 </p>
               </>
             )}
@@ -97,11 +112,13 @@ export default function AboutMe() {
 
           <div className="mt-12 flex flex-wrap gap-6">
             <Button href="/kontakt" variant="primary" className="px-8 py-4">
-              Обсудить проект
+              {t("Обсудить проект", "Projekt anfragen")}
             </Button>
             <div className="flex items-center gap-4 px-6 py-4 rounded-full border border-white/10 bg-white/5">
               <span className="text-2xl font-bold text-white">5+</span>
-              <span className="text-sm text-white/50 leading-tight">лет<br/>опыта</span>
+              <span className="text-sm text-white/50 leading-tight">
+                {t("лет", "Jahre")}<br/>{t("опыта", "Erfahrung")}
+              </span>
             </div>
           </div>
         </div>

@@ -3,6 +3,8 @@ import { Unbounded, Onest } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import SmoothScrolling from "@/components/providers/SmoothScrolling";
+import { LanguageProvider } from "@/components/providers/LanguageProvider";
 
 const unbounded = Unbounded({
   subsets: ["latin", "cyrillic"],
@@ -17,11 +19,9 @@ const onest = Onest({
 });
 
 export const metadata: Metadata = {
-  title: "artipixel — Веб-дизайн в Берлине",
-  description: "Создаю современные, быстрые и понятные сайты для малого бизнеса в регионе DACH. Профессиональный веб-дизайн в Берлине.",
+  title: "artipixel — Webdesign & Веб-дизайн в Берлине",
+  description: "Создаю современные сайты для малого бизнеса. / Ich erstelle moderne Websites für kleine Unternehmen im DACH-Raum. Professionelles Webdesign in Berlin.",
 };
-
-import SmoothScrolling from "@/components/providers/SmoothScrolling";
 
 export default function RootLayout({
   children,
@@ -31,11 +31,13 @@ export default function RootLayout({
   return (
     <html lang="ru" className={`${unbounded.variable} ${onest.variable}`}>
       <body className="font-body antialiased">
-        <SmoothScrolling>
-          <Navbar />
-          {children}
-          <Footer />
-        </SmoothScrolling>
+        <LanguageProvider>
+          <SmoothScrolling>
+            <Navbar />
+            {children}
+            <Footer />
+          </SmoothScrolling>
+        </LanguageProvider>
       </body>
     </html>
   );

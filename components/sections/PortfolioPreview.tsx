@@ -9,10 +9,12 @@ import { client } from "@/lib/sanity";
 import { latestProjectsQuery } from "@/lib/queries";
 import { urlFor } from "@/lib/sanity";
 import { motion } from "framer-motion";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 
 export default function PortfolioPreview() {
   const [projects, setProjects] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const { t, language } = useLanguage();
 
   useEffect(() => {
     async function fetchProjects() {
@@ -36,13 +38,13 @@ export default function PortfolioPreview() {
       <div className="relative z-10 max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-end gap-12 mb-20">
           <SectionHeading
-            overline="Портфолио"
-            title="Последние работы"
-            subtitle="Каждый проект — это инвестиция в имидж и рост вашего бизнеса."
+            overline={t("Портфолио", "Portfolio")}
+            title={t("Последние работы", "Neueste Projekte")}
+            subtitle={t("Каждый проект — это инвестиция в имидж и рост вашего бизнеса.", "Jedes Projekt ist eine Investition in das Image und das Wachstum Ihres Unternehmens.")}
             className="mb-0 max-w-2xl"
           />
           <Button href="/portfolio" variant="ghost" className="hidden md:flex shrink-0">
-            Все проекты
+            {t("Все проекты", "Alle Projekte")}
           </Button>
         </div>
 
@@ -52,7 +54,12 @@ export default function PortfolioPreview() {
               <div key={n} className="aspect-[4/3] rounded-[2rem] bg-white/5 animate-pulse border border-white/5" />
             ))
           ) : (
-            projects.map((project, idx) => (
+            projects.map((project, idx) => {
+              const projectTitle = language === 'RU' ? project.title : (project.titleDe || project.title);
+              const projectType = language === 'RU' ? project.type : (project.typeDe || project.type);
+              const projectCategory = language === 'RU' ? project.category : (project.categoryDe || project.category);
+
+              return (
               <motion.div 
                 key={project._id} 
                 initial={{ opacity: 0, y: 40 }}
@@ -65,7 +72,7 @@ export default function PortfolioPreview() {
                   {project.coverImage && (
                     <Image
                       src={urlFor(project.coverImage).width(1200).url()}
-                      alt={project.title}
+                      alt={projectTitle}
                       fill
                       className="object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]"
                     />
@@ -75,7 +82,7 @@ export default function PortfolioPreview() {
                   {/* View Case Button (Hover state) */}
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                     <div className="px-8 py-4 rounded-full bg-[#0a0f18]/80 backdrop-blur-md border border-[#21d4ed]/30 text-white font-bold tracking-wide transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 shadow-[0_0_30px_rgba(33,212,237,0.2)]">
-                      Смотреть кейс
+                      {t("Смотреть кейс", "Case ansehen")}
                     </div>
                   </div>
                 </Link>
@@ -83,26 +90,26 @@ export default function PortfolioPreview() {
                 <div className="flex flex-col gap-3 px-4">
                   <div className="flex items-center gap-4">
                     <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#21d4ed]">
-                      {project.category}
+                      {projectCategory}
                     </p>
-                    {project.type && (
+                    {projectType && (
                       <span className="text-xs font-medium text-white/50 border border-white/10 rounded-full px-3 py-1 bg-white/5">
-                        {project.type}
+                        {projectType}
                       </span>
                     )}
                   </div>
                   <h3 className="text-3xl font-bold tracking-tight text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-[#21d4ed] transition-all duration-300">
-                    {project.title}
+                    {projectTitle}
                   </h3>
                 </div>
               </motion.div>
-            ))
+            )})
           )}
         </div>
 
         <div className="flex md:hidden justify-center mt-10">
           <Button href="/portfolio" variant="ghost" className="w-full justify-center py-4">
-            Все проекты
+            {t("Все проекты", "Alle Projekte")}
           </Button>
         </div>
       </div>

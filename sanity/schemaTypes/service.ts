@@ -7,27 +7,49 @@ export default defineType({
   fields: [
     defineField({
       name: 'title',
-      title: 'Title',
+      title: 'Title (RU)',
       type: 'string',
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: 'titleDe',
+      title: 'Title (DE)',
+      type: 'string',
+    }),
+    defineField({
       name: 'description',
-      title: 'Description',
+      title: 'Description (RU)',
       type: 'text',
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: 'descriptionDe',
+      title: 'Description (DE)',
+      type: 'text',
+    }),
+    defineField({
       name: 'includes',
-      title: 'Includes',
+      title: 'Includes (RU)',
+      type: 'array',
+      of: [{ type: 'string' }],
+    }),
+    defineField({
+      name: 'includesDe',
+      title: 'Includes (DE)',
       type: 'array',
       of: [{ type: 'string' }],
     }),
     defineField({
       name: 'time',
-      title: 'Timeframe',
+      title: 'Timeframe (RU)',
       type: 'string',
-      placeholder: 'e.g., 2–4 недели',
+      placeholder: 'например, 2–4 недели',
+    }),
+    defineField({
+      name: 'timeDe',
+      title: 'Timeframe (DE)',
+      type: 'string',
+      placeholder: 'z.B. 2–4 Wochen',
     }),
     defineField({
       name: 'order',

@@ -6,10 +6,12 @@ import { client } from "@/lib/sanity";
 import { getServicesQuery } from "@/lib/queries";
 
 import ServiceCard from "@/components/ui/ServiceCard";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 
 export default function ServicesPreview() {
   const [services, setServices] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const { t } = useLanguage();
 
   useEffect(() => {
     async function fetchServices() {
@@ -28,9 +30,9 @@ export default function ServicesPreview() {
   return (
     <section className="py-32 px-6 max-w-7xl mx-auto relative z-10" style={{ perspective: "2000px" }}>
       <SectionHeading
-        overline="Экспертиза"
-        title="Сайты, которые работают на вас"
-        subtitle="Я не просто рисую дизайн. Я создаю мощные цифровые инструменты, цель которых — рост вашей прибыли и узнаваемости."
+        overline={t("Экспертиза", "Expertise")}
+        title={t("Сайты, которые работают на вас", "Websites, die für Sie arbeiten")}
+        subtitle={t("Я не просто рисую дизайн. Я создаю мощные цифровые инструменты, цель которых — рост вашей прибыли и узнаваемости.", "Ich erstelle nicht nur Design. Ich schaffe leistungsstarke digitale Werkzeuge, deren Ziel das Wachstum Ihres Gewinns und Ihrer Markenbekanntheit ist.")}
         centered
         className="text-center md:mx-auto max-w-3xl"
       />

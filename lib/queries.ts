@@ -1,33 +1,44 @@
 export const getAllProjects = `*[_type == "project"] | order(order asc) {
   _id,
   title,
+  titleDe,
   "slug": slug.current,
   category,
+  categoryDe,
   type,
+  typeDe,
   coverImage,
   liveUrl,
   description,
+  descriptionDe,
   tags
 }`;
 
 export const getProjectBySlug = `*[_type == "project" && slug.current == $slug][0] {
   _id,
   title,
+  titleDe,
   "slug": slug.current,
   category,
+  categoryDe,
   type,
+  typeDe,
   coverImage,
   liveUrl,
   description,
+  descriptionDe,
   tags
 }`;
 
 export const latestProjectsQuery = `*[_type == "project"] | order(order asc)[0...4] {
   _id,
   title,
+  titleDe,
   "slug": slug.current,
   category,
+  categoryDe,
   type,
+  typeDe,
   coverImage,
   liveUrl
 }`;
@@ -35,45 +46,60 @@ export const latestProjectsQuery = `*[_type == "project"] | order(order asc)[0..
 export const getServicesQuery = `*[_type == "service"] | order(order asc) {
   _id,
   title,
+  titleDe,
   description,
+  descriptionDe,
   includes,
+  includesDe,
   time,
+  timeDe,
   order
 }`;
 
 export const getFAQsQuery = `*[_type == "faq"] | order(order asc) {
   _id,
   question,
-  answer
+  questionDe,
+  answer,
+  answerDe
 }`;
 
 export const getProcessStepsQuery = `*[_type == "processStep"] | order(order asc) {
   _id,
   number,
   title,
-  description
+  titleDe,
+  description,
+  descriptionDe
 }`;
 
 export const getUSPsQuery = `*[_type == "usp"] | order(order asc) {
   _id,
   title,
-  description
+  titleDe,
+  description,
+  descriptionDe
 }`;
 
 export const getSiteSettingsQuery = `*[_type == "siteSettings"][0] {
   aboutTitle,
+  aboutTitleDe,
   aboutBio,
+  aboutBioDe,
   profileImage,
   skills,
   location,
   ctaTitle,
-  ctaSubtitle
+  ctaTitleDe,
+  ctaSubtitle,
+  ctaSubtitleDe
 }`;
 
 export const getHeroSectionQuery = `*[_type == "heroSection"][0] {
   heroProjects[]-> {
     _id,
     title,
+    titleDe,
     "slug": slug.current,
     coverImage
   }

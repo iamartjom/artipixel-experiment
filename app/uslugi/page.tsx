@@ -7,10 +7,12 @@ import Button from "@/components/ui/Button";
 import { client } from "@/lib/sanity";
 import { getServicesQuery } from "@/lib/queries";
 import ServiceCard from "@/components/ui/ServiceCard";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 
 export default function ServicesPage() {
   const [services, setServices] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const { t } = useLanguage();
 
   useEffect(() => {
     async function fetchServices() {
@@ -32,9 +34,9 @@ export default function ServicesPage() {
     <div className="pt-32 pb-0">
       <div className="max-w-7xl mx-auto px-6 pb-32">
         <SectionHeading
-          overline="Экспертиза"
-          title="Сайты, которые работают на вас"
-          subtitle="Я не просто рисую дизайн. Я создаю мощные цифровые инструменты, цель которых — рост вашей прибыли и узнаваемости."
+          overline={t("Экспертиза", "Expertise")}
+          title={t("Сайты, которые работают на вас", "Websites, die für Sie arbeiten")}
+          subtitle={t("Я не просто рисую дизайн. Я создаю мощные цифровые инструменты, цель которых — рост вашей прибыли и узнаваемости.", "Ich erstelle nicht nur Design. Ich schaffe leistungsstarke digitale Werkzeuge, deren Ziel das Wachstum Ihres Gewinns und Ihrer Markenbekanntheit ist.")}
           centered
           className="text-center md:mx-auto max-w-3xl"
         />
@@ -51,15 +53,17 @@ export default function ServicesPage() {
           )}
         </div>
 
-
-
         <div className="mt-32 p-12 md:p-16 rounded-[3rem] bg-[#0a0e16] border border-white/5 text-center max-w-4xl mx-auto relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(33,212,237,0.15),transparent_50%)] pointer-events-none" />
           <div className="relative z-10">
-            <h3 className="text-3xl md:text-4xl font-bold mb-6 text-white">Не уверены, что вам нужно?</h3>
-            <p className="text-white/60 text-lg mb-10 max-w-xl mx-auto">Давайте разберёмся вместе. Напишите мне, и мы подберем оптимальный вариант под ваши цели.</p>
+            <h3 className="text-3xl md:text-4xl font-bold mb-6 text-white">
+              {t("Не уверены, что вам нужно?", "Nicht sicher, was Sie brauchen?")}
+            </h3>
+            <p className="text-white/60 text-lg mb-10 max-w-xl mx-auto">
+              {t("Давайте разберёмся вместе. Напишите мне, и мы подберем оптимальный вариант под ваши цели.", "Lassen Sie es uns gemeinsam herausfinden. Schreiben Sie mir, und wir finden die beste Option für Ihre Ziele.")}
+            </p>
             <Button href="/kontakt" variant="primary" className="px-10 py-4 text-base">
-              Написать мне
+              {t("Написать мне", "Kontakt aufnehmen")}
             </Button>
           </div>
         </div>
