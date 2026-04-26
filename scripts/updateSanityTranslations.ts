@@ -78,7 +78,7 @@ async function main() {
     try {
       await client.patch(update.id).set(update.set).commit()
       console.log(`Updated document: ${update.id}`)
-    } catch (err) {
+    } catch (err: any) {
       console.error(`Failed to update ${update.id}:`, err.message)
     }
   }
