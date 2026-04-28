@@ -88,27 +88,20 @@ export default function Hero() {
 
   return (
     <section ref={containerRef} className="relative min-h-screen flex flex-col items-center justify-start pt-32 md:pt-40 pb-32 md:pb-48 text-center overflow-hidden">
-      {/* Video Background - Optimized for Performance */}
+      {/* Video Background */}
       <div className="absolute inset-0 z-0 pointer-events-none">
-        {!layout.isMobile && (
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="none"
-            poster="/screenshots/real-estate.png"
-            className="w-full h-full object-cover opacity-30"
-            onCanPlayThrough={(e) => {
-              e.currentTarget.play();
-            }}
-          >
-            <source 
-              src="https://res.cloudinary.com/dlarfzczb/video/upload/v1777150827/animate_this_image_202604252258_atniql.mp4" 
-              type="video/mp4" 
-            />
-          </video>
-        )}
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="w-full h-full object-cover opacity-30"
+        >
+          <source 
+            src="https://res.cloudinary.com/dlarfzczb/video/upload/v1777150827/animate_this_image_202604252258_atniql.mp4" 
+            type="video/mp4" 
+          />
+        </video>
         <div className="absolute inset-0 bg-bg/50" />
       </div>
       
