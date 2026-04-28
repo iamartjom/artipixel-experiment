@@ -179,6 +179,8 @@ export default function Hero() {
                       src={imageSrc} 
                       alt="Project" 
                       fill 
+                      priority={idx < 2}
+                      sizes="(max-width: 768px) 300px, 400px"
                       className="object-cover" 
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
@@ -244,7 +246,8 @@ export default function Hero() {
                         src={imageSrc} 
                         alt={project?.title || "Portfolio Work"} 
                         fill 
-                        sizes="(max-width: 768px) 100vw, 50vw"
+                        priority={true}
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                         className="object-cover object-top" 
                       />
                       <div className={`absolute inset-0 bg-gradient-to-l ${idx === 2 ? 'from-black/60' : 'from-black/40'} via-transparent to-white/10 pointer-events-none`} />

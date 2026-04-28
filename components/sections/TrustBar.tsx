@@ -42,6 +42,7 @@ export default function TrustBar() {
                   src={logo}
                   alt={`Client Logo ${index}`}
                   fill
+                  sizes="(max-width: 768px) 250px, 400px"
                   style={{ filter: "var(--logo-filter)" }}
                   className="object-contain opacity-70 hover:opacity-100 transition-all"
                 />
