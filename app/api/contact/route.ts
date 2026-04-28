@@ -12,8 +12,6 @@ export async function POST(req: Request) {
       from: 'Artipixel <kontakt@artipixel.de>',
       to: ['info@artipixel.de'],
       subject: `Anfrage: ${subject} (${email})`,
-      reply_to: email,
-      // @ts-ignore - für ältere SDK Versionen
       replyTo: email, 
       html: `
         <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #eee; border-radius: 10px;">
