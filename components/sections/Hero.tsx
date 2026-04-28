@@ -88,23 +88,29 @@ export default function Hero() {
 
   return (
     <section ref={containerRef} className="relative min-h-screen flex flex-col items-center justify-start pt-32 md:pt-40 pb-32 md:pb-48 text-center overflow-hidden">
-      {/* Video Background */}
+      {/* Video Background - Only on Desktop for Performance */}
       <div className="absolute inset-0 z-0 pointer-events-none">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="none"
-          poster="/screenshots/real-estate.png"
-          className="w-full h-full object-cover opacity-30 transition-opacity duration-1000"
-          onCanPlay={(e) => (e.currentTarget.style.opacity = "0.3")}
-        >
-          <source 
-            src="https://res.cloudinary.com/dlarfzczb/video/upload/v1777150827/animate_this_image_202604252258_atniql.mp4" 
-            type="video/mp4" 
+        {!layout.isMobile ? (
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster="/artjom%20png.avif"
+            className="w-full h-full object-cover opacity-30 transition-opacity duration-1000"
+          >
+            <source 
+              src="https://res.cloudinary.com/dlarfzczb/video/upload/v1777150827/animate_this_image_202604252258_atniql.mp4" 
+              type="video/mp4" 
+            />
+          </video>
+        ) : (
+          <div 
+            className="w-full h-full bg-cover bg-center opacity-20"
+            style={{ backgroundImage: 'url("/artjom%20png.avif")' }}
           />
-        </video>
+        )}
         <div className="absolute inset-0 bg-bg/50" />
       </div>
       
@@ -182,8 +188,8 @@ export default function Hero() {
                       src={imageSrc} 
                       alt="Project" 
                       fill 
-                      priority={idx < 2}
-                      sizes="(max-width: 768px) 300px, 400px"
+                      priority={idx === 0}
+                      sizes="(max-width: 768px) 150px, 300px"
                       className="object-cover" 
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />

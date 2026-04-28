@@ -74,7 +74,6 @@ export default function PortfolioPreview() {
                       src={urlFor(project.coverImage).width(800).auto('format').url()}
                       alt={projectTitle || "Project Cover"}
                       fill
-                      priority={idx < 2}
                       sizes="(max-width: 768px) 100vw, 50vw"
                       className="object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]"
                     />
