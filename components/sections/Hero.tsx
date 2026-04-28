@@ -95,7 +95,10 @@ export default function Hero() {
           muted
           loop
           playsInline
-          className="w-full h-full object-cover opacity-30"
+          preload="none"
+          poster="/screenshots/real-estate.png"
+          className="w-full h-full object-cover opacity-30 transition-opacity duration-1000"
+          onCanPlay={(e) => (e.currentTarget.style.opacity = "0.3")}
         >
           <source 
             src="https://res.cloudinary.com/dlarfzczb/video/upload/v1777150827/animate_this_image_202604252258_atniql.mp4" 
@@ -211,7 +214,7 @@ export default function Hero() {
                 const translateY = idx * layout.translateYFactor + "px";
                 
                 const imageSrc = project?.coverImage 
-                  ? urlFor(project.coverImage).width(1200).url() 
+                  ? urlFor(project.coverImage).width(800).auto('format').url() 
                   : fallbackImages[idx];
 
                 return (
