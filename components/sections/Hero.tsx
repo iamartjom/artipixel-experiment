@@ -88,28 +88,26 @@ export default function Hero() {
 
   return (
     <section ref={containerRef} className="relative min-h-screen flex flex-col items-center justify-start pt-32 md:pt-40 pb-32 md:pb-48 text-center overflow-hidden">
-      {/* Video Background - Only on Desktop for Performance */}
+      {/* Video Background - Optimized for Performance */}
       <div className="absolute inset-0 z-0 pointer-events-none">
-        {!layout.isMobile ? (
+        {!layout.isMobile && (
           <video
             autoPlay
             muted
             loop
             playsInline
-            preload="metadata"
-            poster="/artjom%20png.avif"
-            className="w-full h-full object-cover opacity-30 transition-opacity duration-1000"
+            preload="none"
+            poster="/screenshots/real-estate.png"
+            className="w-full h-full object-cover opacity-30"
+            onCanPlayThrough={(e) => {
+              e.currentTarget.play();
+            }}
           >
             <source 
               src="https://res.cloudinary.com/dlarfzczb/video/upload/v1777150827/animate_this_image_202604252258_atniql.mp4" 
               type="video/mp4" 
             />
           </video>
-        ) : (
-          <div 
-            className="w-full h-full bg-cover bg-center opacity-20"
-            style={{ backgroundImage: 'url("/artjom%20png.avif")' }}
-          />
         )}
         <div className="absolute inset-0 bg-bg/50" />
       </div>
@@ -188,8 +186,8 @@ export default function Hero() {
                       src={imageSrc} 
                       alt="Project" 
                       fill 
-                      priority={idx === 0}
-                      sizes="(max-width: 768px) 150px, 300px"
+                      priority={idx < 2}
+                      sizes="(max-width: 768px) 300px, 400px"
                       className="object-cover" 
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
@@ -220,7 +218,7 @@ export default function Hero() {
                 const translateY = idx * layout.translateYFactor + "px";
                 
                 const imageSrc = project?.coverImage 
-                  ? urlFor(project.coverImage).width(800).auto('format').url() 
+                  ? urlFor(project.coverImage).width(1200).url() 
                   : fallbackImages[idx];
 
                 return (

@@ -71,9 +71,10 @@ export default function PortfolioPreview() {
                 <Link href={`/portfolio/${project.slug}`} className="relative aspect-[4/3] rounded-[2rem] overflow-hidden mb-8 border border-border-custom group-hover:border-accent/30 transition-all duration-700 shadow-2xl bg-surface">
                   {project.coverImage && (
                     <Image
-                      src={urlFor(project.coverImage).width(800).auto('format').url()}
+                      src={urlFor(project.coverImage).width(1200).url()}
                       alt={projectTitle || "Project Cover"}
                       fill
+                      priority={idx < 2}
                       sizes="(max-width: 768px) 100vw, 50vw"
                       className="object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]"
                     />
