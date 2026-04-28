@@ -8,11 +8,12 @@ import { Menu, X } from "lucide-react";
 import Logo from "@/components/ui/Logo";
 import Button from "@/components/ui/Button";
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 
 const navLinks = [
-  { name: "Leistungen", nameRu: "Услуги", href: "/uslugi" },
+  { name: "Leistungen", nameRu: "Услуги", href: "/leistungen" },
   { name: "Portfolio", nameRu: "Портфолио", href: "/portfolio" },
-  { name: "Über mich", nameRu: "Обо мне", href: "/obo-mne" },
+  { name: "Über mich", nameRu: "Обо мне", href: "/ueber-mich" },
   { name: "Kontakt", nameRu: "Контакт", href: "/kontakt" },
 ];
 
@@ -34,7 +35,7 @@ export default function Navbar() {
 
   return (
     <nav className="fixed top-8 w-full z-50 px-6 pointer-events-none">
-      <div className="max-w-5xl mx-auto flex items-center justify-between glass-pill px-8 py-4 pointer-events-auto">
+      <div className="max-w-7xl mx-auto flex items-center justify-between glass-pill px-8 py-4 pointer-events-auto">
         <Link href="/" className="text-lg">
           <Logo />
         </Link>
@@ -44,7 +45,7 @@ export default function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className={`text-[11px] font-bold uppercase tracking-widest transition-colors hover:text-accent ${pathname === link.href ? "text-accent" : "text-white"
+              className={`text-[11px] font-bold uppercase tracking-widest transition-colors hover:text-accent ${pathname === link.href ? "text-accent" : "text-primary"
                 }`}
             >
               {t(link.nameRu, link.name)}
@@ -55,20 +56,22 @@ export default function Navbar() {
         <div className="hidden md:flex items-center gap-6">
           <div className="flex bg-white/5 rounded-full p-1 border border-white/10">
             <button
-              onClick={() => setLanguage('RU')}
-              className={`px-3 py-1 rounded-full text-[10px] font-black transition-all ${language === 'RU' ? 'bg-accent text-black' : 'text-white/60 hover:text-white'
-                }`}
-            >
-              RU
-            </button>
-            <button
               onClick={() => setLanguage('DE')}
-              className={`px-3 py-1 rounded-full text-[10px] font-black transition-all ${language === 'DE' ? 'bg-accent text-black' : 'text-white/60 hover:text-white'
+              className={`px-3 py-1 rounded-full text-[10px] font-black transition-all ${language === 'DE' ? 'bg-accent text-black' : 'text-muted hover:text-primary'
                 }`}
             >
               DE
             </button>
+            <button
+              onClick={() => setLanguage('RU')}
+              className={`px-3 py-1 rounded-full text-[10px] font-black transition-all ${language === 'RU' ? 'bg-accent text-black' : 'text-muted hover:text-primary'
+                }`}
+            >
+              RU
+            </button>
           </div>
+          
+          <ThemeToggle />
           
           <Button
             href="/kontakt"
@@ -81,7 +84,7 @@ export default function Navbar() {
         </div>
 
         <button
-          className="md:hidden text-white p-2"
+          className="md:hidden text-primary p-2"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
           {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -105,26 +108,30 @@ export default function Navbar() {
             
             <div className="flex bg-white/5 rounded-full p-1 border border-white/10 mb-8 scale-150">
               <button
-                onClick={() => setLanguage('RU')}
-                className={`px-4 py-1 rounded-full text-[10px] font-black transition-all ${language === 'RU' ? 'bg-accent text-black' : 'text-white/60 hover:text-white'
-                  }`}
-              >
-                RU
-              </button>
-              <button
                 onClick={() => setLanguage('DE')}
-                className={`px-4 py-1 rounded-full text-[10px] font-black transition-all ${language === 'DE' ? 'bg-accent text-black' : 'text-white/60 hover:text-white'
+                className={`px-4 py-1 rounded-full text-[10px] font-black transition-all ${language === 'DE' ? 'bg-accent text-black' : 'text-muted hover:text-primary'
                   }`}
               >
                 DE
               </button>
+              <button
+                onClick={() => setLanguage('RU')}
+                className={`px-4 py-1 rounded-full text-[10px] font-black transition-all ${language === 'RU' ? 'bg-accent text-black' : 'text-muted hover:text-primary'
+                  }`}
+              >
+                RU
+              </button>
+            </div>
+
+            <div className="mb-8">
+              <ThemeToggle />
             </div>
 
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-4xl font-display font-black tracking-tighter ${pathname === link.href ? "text-accent" : "text-white"
+                className={`text-4xl font-display font-black tracking-tighter ${pathname === link.href ? "text-accent" : "text-primary"
                   }`}
                 onClick={() => setIsMobileMenuOpen(false)}
               >

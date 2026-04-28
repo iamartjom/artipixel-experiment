@@ -46,7 +46,7 @@ export default function PortfolioPage() {
     : projects.filter(p => p.category === activeFilter);
 
   return (
-    <div className="pt-32 pb-0">
+    <div className="pt-48 pb-0">
       <div className="max-w-7xl mx-auto px-6 pb-32">
         <SectionHeading
           overline={t("Работы", "Referenzen")}

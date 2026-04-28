@@ -17,13 +17,13 @@ export default function TrustBar() {
   return (
     <section className="py-20 relative overflow-hidden">
       <div className="max-w-7xl mx-auto flex flex-col items-center">
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40 mb-12 text-center font-body">
+        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted mb-12 text-center font-body">
           {t("Доверие клиентов", "Kundenvertrauen")}
         </p>
         
         <div className="w-full relative overflow-hidden flex [mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-128px),transparent_100%)]">
           <motion.div 
-            className="flex items-center gap-10 whitespace-nowrap opacity-60"
+            className="flex items-center gap-10 whitespace-nowrap"
             animate={{
               x: ["0%", "-50%"]
             }}
@@ -42,7 +42,8 @@ export default function TrustBar() {
                   src={logo}
                   alt={`Client Logo ${index}`}
                   fill
-                  className="object-contain filter brightness-0 invert opacity-80"
+                  style={{ filter: "var(--logo-filter)" }}
+                  className="object-contain opacity-70 hover:opacity-100 transition-all"
                 />
               </div>
             ))}

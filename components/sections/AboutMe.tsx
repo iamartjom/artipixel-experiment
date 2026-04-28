@@ -53,10 +53,10 @@ export default function AboutMe() {
             priority
           />
           {/* Status Indicator */}
-          <div className="absolute bottom-20 -left-4 z-20 bg-[#0a0f18]/80 backdrop-blur-md border border-white/10 px-6 py-3 rounded-2xl shadow-2xl hidden md:block">
+          <div className="absolute bottom-20 -left-4 z-20 bg-surface backdrop-blur-md border border-border-custom px-6 py-3 rounded-2xl shadow-2xl hidden md:block">
             <div className="flex items-center gap-3">
               <span className="w-2.5 h-2.5 rounded-full bg-[#21d4ed] animate-pulse" />
-              <p className="text-white font-bold tracking-wide text-sm">
+              <p className="text-primary font-bold tracking-wide text-sm">
                 {t("Доступен для проектов", "Verfügbar für Projekte")}
               </p>
             </div>
@@ -71,9 +71,9 @@ export default function AboutMe() {
             className="mb-8"
           />
           
-          <div className="space-y-6 text-white/60 text-xl leading-relaxed" style={{ textWrap: 'balance' }}>
+          <div className="space-y-6 text-muted text-xl leading-relaxed" style={{ textWrap: 'balance' }}>
             {aboutBio ? (
-              <div className="prose prose-invert prose-lg max-w-none">
+              <div className="prose dark:prose-invert prose-lg max-w-none text-muted">
                 <PortableText value={aboutBio} />
               </div>
             ) : (
@@ -114,9 +114,9 @@ export default function AboutMe() {
             <Button href="/kontakt" variant="primary" className="px-8 py-4">
               {t("Обсудить проект", "Projekt anfragen")}
             </Button>
-            <div className="flex items-center gap-4 px-6 py-4 rounded-full border border-white/10 bg-white/5">
-              <span className="text-2xl font-bold text-white">5+</span>
-              <span className="text-sm text-white/50 leading-tight">
+            <div className="flex items-center gap-4 px-6 py-4 rounded-full border border-border-custom bg-surface-2">
+              <span className="text-2xl font-bold text-primary">5+</span>
+              <span className="text-sm text-muted leading-tight">
                 {t("лет", "Jahre")}<br/>{t("опыта", "Erfahrung")}
               </span>
             </div>

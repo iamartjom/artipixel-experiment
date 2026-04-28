@@ -27,7 +27,7 @@ export default function Button({
   const variants = {
     primary: "cta-button-style rounded-full",
     ghost: "ghost-button-style rounded-xl px-10 py-4",
-    glass: "glass-pill text-white hover:border-accent hover:text-accent rounded-full",
+    glass: "glass-pill text-primary hover:border-accent hover:text-accent rounded-full",
   };
 
   const sizes = {

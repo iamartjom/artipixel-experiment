@@ -22,11 +22,11 @@ export default function SectionHeading({
           {overline}
         </span>
       )}
-      <h2 className="text-4xl md:text-6xl font-black font-display leading-[1.1] tracking-tight mb-6">
+      <h2 className="text-4xl md:text-6xl font-bold font-logo leading-[1.1] tracking-tight mb-6">
         {title}
       </h2>
       {subtitle && (
-        <p className="text-muted text-lg md:text-xl max-w-2xl leading-relaxed mx-auto md:mx-0">
+        <p className={cn("text-muted text-lg md:text-xl max-w-2xl leading-relaxed", centered ? "mx-auto" : "mx-0")}>
           {subtitle}
         </p>
       )}

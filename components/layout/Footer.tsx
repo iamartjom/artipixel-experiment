@@ -21,19 +21,19 @@ export default function Footer() {
           </Link>
           
           <div className="flex flex-wrap gap-x-8 gap-y-4">
-            <Link href="/" className="text-muted hover:text-white transition-colors">
+            <Link href="/" className="text-muted hover:text-primary transition-colors">
               {t("Главная", "Startseite")}
             </Link>
-            <Link href="/uslugi" className="text-muted hover:text-white transition-colors">
+            <Link href="/leistungen" className="text-muted hover:text-primary transition-colors">
               {t("Услуги", "Leistungen")}
             </Link>
-            <Link href="/portfolio" className="text-muted hover:text-white transition-colors">
+            <Link href="/portfolio" className="text-muted hover:text-primary transition-colors">
               {t("Портфолио", "Portfolio")}
             </Link>
-            <Link href="/obo-mne" className="text-muted hover:text-white transition-colors">
+            <Link href="/ueber-mich" className="text-muted hover:text-primary transition-colors">
               {t("Обо мне", "Über mich")}
             </Link>
-            <Link href="/kontakt" className="text-muted hover:text-white transition-colors">
+            <Link href="/kontakt" className="text-muted hover:text-primary transition-colors">
               {t("Контакт", "Kontakt")}
             </Link>
           </div>
@@ -51,11 +51,11 @@ export default function Footer() {
 
         <div className="flex flex-col md:flex-row justify-between items-center border-t border-border-custom pt-8 gap-4 text-xs font-medium uppercase tracking-widest text-muted">
           <div>
-            © 2025 artipixel · {t("Артём Потапов", "Artjom Potapov")}
+            © {new Date().getFullYear()} artipixel · {t("Артём Потапов", "Artjom Potapov")}
           </div>
           <div className="flex gap-8">
-            <Link href="#" className="hover:text-white">Impressum</Link>
-            <Link href="#" className="hover:text-white">Datenschutz</Link>
+            <Link href="/impressum" className="hover:text-primary transition-colors">Impressum</Link>
+            <Link href="/datenschutz" className="hover:text-primary transition-colors">Datenschutz</Link>
           </div>
         </div>
       </div>

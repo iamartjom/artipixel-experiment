@@ -30,14 +30,14 @@ export default function ProjectDetailPage({ params }: { params: { slug: string }
 
   if (isLoading) {
     return (
-      <div className="pt-32 pb-32 px-6 bg-[#04070d] min-h-screen flex items-center justify-center">
+      <div className="pt-48 pb-32 px-6 bg-[#04070d] min-h-screen flex items-center justify-center">
         <div className="w-12 h-12 border-4 border-[#21d4ed]/20 border-t-[#21d4ed] rounded-full animate-spin" />
       </div>
     );
   }
 
   if (!project) return (
-    <div className="pt-32 pb-32 px-6 bg-[#04070d] min-h-screen text-center">
+    <div className="pt-48 pb-32 px-6 bg-[#04070d] min-h-screen text-center">
       <h2 className="text-2xl text-white font-bold mb-6">{t("Проект не найден", "Projekt nicht gefunden")}</h2>
       <Link href="/portfolio" className="text-[#21d4ed] font-bold underline">
         {t("Вернуться в портфолио", "Zurück zum Portfolio")}
@@ -51,8 +51,8 @@ export default function ProjectDetailPage({ params }: { params: { slug: string }
   const category = language === 'RU' ? project.category : (project.categoryDe || project.category);
 
   return (
-    <div className="pt-32 pb-32 px-6 bg-[#04070d] min-h-screen">
-      <div className="max-w-4xl mx-auto">
+    <div className="pt-48 pb-32 px-6 bg-[#04070d] min-h-screen">
+      <div className="max-w-7xl mx-auto">
         <Link 
           href="/portfolio" 
           className="inline-flex items-center gap-2 text-white/50 hover:text-[#21d4ed] transition-colors mb-12 group"

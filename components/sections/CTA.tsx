@@ -37,7 +37,7 @@ export default function FooterCTA() {
     <section className="py-32 px-6 relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#21d4ed]/10 pointer-events-none" />
       
-      <div className="max-w-5xl mx-auto relative z-10 p-12 md:p-20 rounded-[3rem] overflow-hidden bg-[#0a0f18] border border-white/10 shadow-[0_0_100px_rgba(33,212,237,0.15)] text-center">
+      <div className="max-w-5xl mx-auto relative z-10 p-12 md:p-20 rounded-[3rem] overflow-hidden bg-surface border border-border-custom shadow-[0_0_100px_rgba(33,212,237,0.15)] text-center">
         {/* Glow behind */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-lg h-[300px] bg-[#21d4ed] opacity-20 blur-[150px] rounded-full pointer-events-none" />
         
@@ -45,10 +45,10 @@ export default function FooterCTA() {
           <p className="text-[#21d4ed] font-bold tracking-[0.2em] uppercase text-sm mb-6">
             {t("Хватит терять клиентов", "Hören Sie auf, Kunden zu verlieren")}
           </p>
-          <h2 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-8 text-white leading-tight">
+          <h2 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-8 text-primary leading-tight">
             {title}
           </h2>
-          <p className="text-white/60 text-lg md:text-xl mb-12 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-muted text-lg md:text-xl mb-12 max-w-2xl mx-auto leading-relaxed">
             {subtitle}
           </p>
           
@@ -61,7 +61,7 @@ export default function FooterCTA() {
             </Button>
           </div>
           
-          <p className="text-white/40 text-sm mt-8">
+          <p className="text-muted text-sm mt-8">
             {t("Отвечаю в течение 24 часов.", "Antwort innerhalb von 24 Stunden.")}
           </p>
         </div>

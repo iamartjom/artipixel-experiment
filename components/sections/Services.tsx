@@ -9,19 +9,19 @@ const services = [
     title: "Сайты для бизнеса",
     description: "Разработка современных сайтов на Next.js. Быстрая загрузка, SEO-оптимизация и адаптивность под все устройства.",
     icon: Laptop,
-    href: "/uslugi",
+    href: "/leistungen",
   },
   {
     title: "Логотип и стиль",
     description: "Создание уникального визуального образа вашего бренда. Логотипы, шрифты и цвета, которые запоминаются.",
     icon: Palette,
-    href: "/uslugi",
+    href: "/leistungen",
   },
   {
     title: "Поддержка и шаблоны",
     description: "Помощь в ведении сайта, создание шаблонов для соцсетей и печатных материалов для вашего бизнеса.",
     icon: ShieldCheck,
-    href: "/uslugi",
+    href: "/leistungen",
   },
 ];
 

@@ -90,23 +90,23 @@ export default function Process() {
                 <div key={step._id || idx} className={`relative flex flex-col md:flex-row items-center gap-8 md:gap-16 ${idx % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"}`}>
                   
                   {/* Center dot for desktop */}
-                  <div className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#0a0f18] border-2 border-[#21d4ed] items-center justify-center shadow-[0_0_20px_rgba(33,212,237,0.5)] z-10">
-                    <div className="w-2 h-2 rounded-full bg-[#21d4ed]" />
+                  <div className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-surface border-2 border-accent items-center justify-center shadow-[0_0_20px_rgba(33,212,237,0.5)] z-10">
+                    <div className="w-2 h-2 rounded-full bg-accent" />
                   </div>
 
                   {/* Number */}
                   <div className={`w-full md:w-1/2 flex ${idx % 2 === 0 ? "md:justify-end" : "md:justify-start"}`}>
-                    <span className="text-6xl md:text-8xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white/10 to-transparent">
-                      {step.number}
+                    <span className="text-6xl md:text-8xl font-black text-primary/50 font-logo [mask-image:linear-gradient(to_bottom,black_20%,transparent_90%)]">
+                      {step.number || `0${idx + 1}`}
                     </span>
                   </div>
 
                   {/* Content */}
                   <div className={`w-full md:w-1/2 ${idx % 2 === 0 ? "md:text-left" : "md:text-right"}`}>
-                    <div className={`p-8 rounded-[2rem] bg-[#0a0f18]/80 backdrop-blur-xl border border-white/5 hover:border-[#21d4ed]/30 transition-colors relative group overflow-hidden ${idx % 2 === 0 ? "md:ml-0" : "md:mr-0"}`}>
-                      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#21d4ed]/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                      <h3 className="text-2xl font-bold mb-4 text-white">{title}</h3>
-                      <p className="text-white/60 text-lg leading-relaxed">
+                    <div className={`p-8 rounded-[2rem] bg-surface/80 backdrop-blur-xl border border-border-custom hover:border-accent/30 transition-colors relative group overflow-hidden ${idx % 2 === 0 ? "md:ml-0" : "md:mr-0"}`}>
+                      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-accent/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                      <h3 className="text-2xl font-bold font-logo mb-4 text-primary">{title}</h3>
+                      <p className="text-muted text-lg leading-relaxed">
                         {description}
                       </p>
                     </div>

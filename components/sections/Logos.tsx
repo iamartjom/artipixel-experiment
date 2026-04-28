@@ -30,7 +30,7 @@ export default function Logos() {
           {[...techs, ...techs].map((tech, idx) => (
             <span
               key={idx}
-              className="text-2xl md:text-4xl font-display font-black text-border hover:text-accent transition-colors cursor-default"
+              className="text-2xl md:text-4xl font-display font-black text-muted/30 hover:text-accent transition-colors cursor-default"
             >
               {tech}
             </span>

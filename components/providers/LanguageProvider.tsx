@@ -13,7 +13,7 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>('RU');
+  const [language, setLanguageState] = useState<Language>('DE');
 
   // Load language from localStorage on mount
   useEffect(() => {

@@ -6,9 +6,9 @@ interface LogoProps {
 
 export default function Logo({ className }: LogoProps) {
   return (
-    <span className={cn("font-display font-black tracking-tighter", className)}>
+    <span className={cn("font-logo font-bold tracking-tight", className)}>
       <span className="text-accent">arti</span>
-      <span className="text-white">pixel</span>
+      <span className="text-primary">pixel</span>
     </span>
   );
 }

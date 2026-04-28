@@ -37,7 +37,7 @@ export default function AboutPage() {
   const aboutBio = language === 'RU' ? settings?.aboutBio : (settings?.aboutBioDe || settings?.aboutBio);
 
   return (
-    <div className="pt-32 pb-0">
+    <main className="pt-48 pb-24 px-6 min-h-screen">
       <div className="max-w-7xl mx-auto px-6 pb-32">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-16 lg:gap-24 items-center mb-32">
           <div className="relative">
@@ -63,7 +63,9 @@ export default function AboutPage() {
                   <div className="flex items-center gap-3">
                     <span className="w-2.5 h-2.5 rounded-full bg-[#21d4ed] animate-pulse" />
                     <p className="text-white font-bold tracking-wide text-sm">
-                      {settings?.location || t("Берлин", "Berlin")}
+                      {language === 'RU' 
+                        ? (settings?.location || "Берлин") 
+                        : (settings?.locationDe || (settings?.location === "Берлин" ? "Berlin" : settings?.location) || "Berlin")}
                     </p>
                   </div>
                 </div>
@@ -116,9 +118,9 @@ export default function AboutPage() {
                       <div key={n} className="h-10 w-24 bg-white/5 animate-pulse rounded-full" />
                     ))
                   ) : (
-                    settings.skills.map((skill: string) => (
+                    (language === 'RU' ? settings.skills : (settings.skillsDe || settings.skills)).map((skill: string) => (
                       <span key={skill} className="px-5 py-2.5 bg-white/5 border border-white/10 rounded-full text-sm font-bold text-white hover:border-[#21d4ed]/50 hover:bg-[#21d4ed]/5 transition-colors">
-                        {skill}
+                        {skill === "SEO-основы" && language === 'DE' ? "SEO-Grundlagen" : skill}
                       </span>
                     ))
                   )}
@@ -177,7 +179,7 @@ export default function AboutPage() {
         </div>
       </div>
       <FooterCTA />
-    </div>
+    </main>
   );
 }
 

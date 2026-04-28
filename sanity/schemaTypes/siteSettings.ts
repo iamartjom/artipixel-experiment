@@ -29,7 +29,13 @@ export default defineType({
     }),
     defineField({
       name: 'skills',
-      title: 'Skills',
+      title: 'Skills (RU)',
+      type: 'array',
+      of: [{ type: 'string' }],
+    }),
+    defineField({
+      name: 'skillsDe',
+      title: 'Skills (DE)',
       type: 'array',
       of: [{ type: 'string' }],
     }),
@@ -41,7 +47,12 @@ export default defineType({
     }),
     defineField({
       name: 'location',
-      title: 'Location',
+      title: 'Location (RU)',
+      type: 'string',
+    }),
+    defineField({
+      name: 'locationDe',
+      title: 'Location (DE)',
       type: 'string',
     }),
     defineField({

@@ -104,19 +104,19 @@ export default function FAQ() {
                   onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
                   className={`w-full p-6 md:p-8 flex items-center justify-between text-left transition-all duration-300 rounded-[2rem] border ${
                     openIndex === idx 
-                      ? "bg-[#0a0f18] border-[#21d4ed]/30 shadow-[0_0_30px_rgba(33,212,237,0.1)]" 
-                      : "bg-[#0a0f18]/40 border-white/5 hover:border-white/20 hover:bg-[#0a0f18]"
+                      ? "bg-surface border-accent/30 shadow-[0_0_30px_rgba(33,212,237,0.1)]" 
+                      : "bg-surface/40 border-border-custom hover:border-accent/20 hover:bg-surface"
                   }`}
                 >
                   <span className={`text-xl font-bold pr-8 transition-colors ${
-                    openIndex === idx ? "text-[#21d4ed]" : "text-white"
+                    openIndex === idx ? "text-[#21d4ed]" : "text-primary"
                   }`}>
                     {question}
                   </span>
                   <div className={`shrink-0 w-12 h-12 rounded-full flex items-center justify-center border transition-all duration-300 ${
                     openIndex === idx 
-                      ? "bg-[#21d4ed] border-[#21d4ed] text-black" 
-                      : "border-white/10 text-white/50 bg-white/5"
+                      ? "bg-accent border-accent text-black" 
+                      : "border-border-custom text-muted bg-surface-2"
                   }`}>
                     {openIndex === idx ? <Minus size={20} strokeWidth={2.5} /> : <Plus size={20} />}
                   </div>
@@ -130,7 +130,7 @@ export default function FAQ() {
                       transition={{ duration: 0.3, ease: "easeInOut" }}
                       className="overflow-hidden px-6 md:px-8"
                     >
-                      <p className="pb-8 text-white/60 text-lg leading-relaxed">
+                      <p className="pb-8 text-muted text-lg leading-relaxed">
                         {answer}
                       </p>
                     </motion.div>

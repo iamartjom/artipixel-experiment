@@ -89,18 +89,18 @@ export default function USP() {
             return (
               <div 
                 key={benefit._id || idx} 
-                className="group relative p-10 rounded-[2rem] bg-[#0a0f18]/80 backdrop-blur-xl border border-white/5 hover:border-[#21d4ed]/30 transition-all duration-500 overflow-hidden"
+                className="group relative p-10 rounded-[2rem] bg-surface/80 backdrop-blur-xl border border-border-custom hover:border-accent/30 transition-all duration-500 overflow-hidden"
               >
                 <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-20 transition-opacity duration-500 transform group-hover:scale-110 group-hover:rotate-12">
                   <Icon size={120} strokeWidth={1} />
                 </div>
                 
                 <div className="relative z-10">
-                  <div className="w-14 h-14 rounded-2xl bg-[#121a28] border border-white/10 flex items-center justify-center text-[#21d4ed] mb-8 shadow-lg">
+                  <div className="w-14 h-14 rounded-2xl bg-surface-2 border border-border-custom flex items-center justify-center text-accent mb-8 shadow-lg">
                     <Icon size={24} />
                   </div>
-                  <h3 className="text-2xl font-bold mb-4 text-white">{title}</h3>
-                  <p className="text-white/60 leading-relaxed text-lg">{description}</p>
+                  <h3 className="text-2xl font-bold font-logo mb-4 text-primary">{title}</h3>
+                  <p className="text-muted leading-relaxed text-lg">{description}</p>
                 </div>
               </div>
             );

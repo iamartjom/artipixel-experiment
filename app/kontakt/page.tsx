@@ -15,15 +15,36 @@ export default function ContactPage() {
   });
 
   const [isSent, setIsSent] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [agreedToPrivacy, setAgreedToPrivacy] = useState(false);
 
   const handleSubmit = async () => {
-    // TODO: Заменить на реальную API-руту (например, Resend)
-    console.log("Form submitted:", formData);
-    setIsSent(true);
+    setIsLoading(true);
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (response.ok) {
+        setIsSent(true);
+      } else {
+        const errorData = await response.json();
+        alert(t(`Ошибка: ${errorData.error}`, `Fehler: ${errorData.error}`));
+      }
+    } catch (error) {
+      console.error("Submit error:", error);
+      alert(t("Произошла ошибка. Проверьте соединение.", "Ein Fehler ist aufgetreten. Prüfen Sie Ihre Verbindung."));
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
-    <div className="pt-32 pb-32 px-6">
+    <main className="pt-48 pb-24 px-6 min-h-screen">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
           <div>
@@ -36,7 +57,7 @@ export default function ContactPage() {
             <div className="space-y-12 mt-16 text-lg font-medium">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/40 mb-2">Email</p>
-                <p className="hover:text-[#21d4ed] transition-colors text-white">hello@artipixel.de</p>
+                <p className="hover:text-[#21d4ed] transition-colors text-white">info@artipixel.de</p>
               </div>
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/40 mb-2">{t("Локация", "Standort")}</p>
@@ -114,18 +135,27 @@ export default function ContactPage() {
                   />
                 </div>
 
-                <p className="text-[10px] text-white/40 leading-relaxed">
-                  {t("Отправляя форму, вы соглашаетесь с обработкой ваших данных в соответствии с Политикой конфиденциальности.", "Durch das Absenden des Formulars erklären Sie sich mit der Verarbeitung Ihrer Daten gemäß unserer Datenschutzerklärung einverstanden.")}
-                </p>
+                <div className="flex items-start gap-3 group cursor-pointer" onClick={() => setAgreedToPrivacy(!agreedToPrivacy)}>
+                  <div className={`mt-1 shrink-0 w-5 h-5 rounded border transition-all flex items-center justify-center ${agreedToPrivacy ? "bg-[#21d4ed] border-[#21d4ed]" : "bg-white/5 border-white/20 group-hover:border-white/40"}`}>
+                    {agreedToPrivacy && <div className="w-2 h-2 bg-[#04070d] rounded-full" />}
+                  </div>
+                  <p className="text-[11px] text-white/40 leading-relaxed group-hover:text-white/60 transition-colors">
+                    {t("Я согласен с обработкой данных в соответствии с", "Ich erkläre mich mit der Verarbeitung meiner Daten gemäß der")} <a href="/datenschutz" className="text-white/60 hover:text-[#21d4ed] underline underline-offset-2" onClick={(e) => e.stopPropagation()}>{t("Политикой конфиденциальности", "Datenschutzerklärung")}</a> {t("и даю согласие на связь со мной.", "einverstanden.")}
+                  </p>
+                </div>
 
-                <Button onClick={handleSubmit} variant="primary" className="w-full py-5 text-lg">
-                  {t("Отправить", "Absenden")}
+                <Button 
+                  onClick={handleSubmit} 
+                  variant="primary" 
+                  className={`w-full py-5 text-lg transition-all ${(!agreedToPrivacy || isLoading) ? "opacity-50 grayscale pointer-events-none" : "opacity-100"}`}
+                >
+                  {isLoading ? t("Отправка...", "Senden...") : t("Отправить", "Absenden")}
                 </Button>
               </div>
             )}
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
