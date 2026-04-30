@@ -27,8 +27,88 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "artipixel — Professionelles Webdesign in Berlin",
-  description: "Ich erstelle moderne Websites für kleine Unternehmen im DACH-Raum. Professionelles Webdesign in Berlin. / Создаю современные сайты для малого бизнеса.",
+  metadataBase: new URL("https://artipixel-ru.vercel.app"),
+  title: {
+    default: "artipixel",
+    template: "%s | artipixel",
+  },
+  description: "Webdesign für kleine und lokale Unternehmen im DACH-Raum. Moderne Websites mit klarer Struktur, schneller Ladezeit und Fokus auf Ergebnisse. Artjom Potapow, Berlin.",
+  keywords: ["Webdesign Berlin", "Website erstellen Berlin", "Webdesigner Berlin", "Framer Webdesign", "Website für kleine Unternehmen", "Webdesign DACH", "lokales Webdesign", "professionelle Website"],
+  openGraph: {
+    type: "website",
+    locale: "de_DE",
+    url: "https://artipixel-ru.vercel.app",
+    siteName: "artipixel",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
+  alternates: {
+    canonical: "https://artipixel-ru.vercel.app",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://artipixel-ru.vercel.app/#business",
+      "name": "artipixel",
+      "url": "https://artipixel-ru.vercel.app",
+      "telephone": "",
+      "email": "",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Berlin",
+        "addressCountry": "DE"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 52.52,
+        "longitude": 13.405
+      },
+      "areaServed": ["Germany", "Austria", "Switzerland"],
+      "founder": {
+        "@type": "Person",
+        "name": "Artjom Potapow",
+        "jobTitle": "Webdesigner & Entwickler"
+      },
+      "sameAs": [],
+      "priceRange": "€€"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://artipixel-ru.vercel.app/#website",
+      "url": "https://artipixel-ru.vercel.app",
+      "name": "artipixel",
+      "inLanguage": ["de", "ru"]
+    },
+    {
+      "@type": "ProfessionalService",
+      "name": "Webdesign & Webentwicklung",
+      "serviceType": "Webdesign",
+      "areaServed": "DACH"
+    }
+  ]
 };
 
 export default function RootLayout({
@@ -38,6 +118,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="de" className={`${unbounded.variable} ${onest.variable} ${outfit.variable}`}>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
       <body className="font-body antialiased">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
           <LanguageProvider>
